@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Hostel Room Allocation System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+          </div>
+          <div>
+            <h1>Smart Hostel Allocation</h1>
+            <p class="subtitle">
+              Monitor capacity, search facilities, and auto‑allocate best-fit rooms.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="panel panel-left">
+          <div class="panel-header">
+            <h2>Add Room</h2>
+            <span class="badge">Create / manage stock</span>
+          </div>
+          <h2>Add Room</h2>
+          <form id="addRoomForm" class="form-grid">
+            <div class="form-field">
+              <label for="roomNo">Room Number</label>
+              <input
+                type="text"
+                id="roomNo"
+                name="roomNo"
+                required
+                placeholder="e.g., A-101"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="capacity">Capacity</label>
+              <input
+                type="number"
+                id="capacity"
+                name="capacity"
+                min="1"
+                required
+                placeholder="e.g., 3"
+              />
+            </div>
+
+            <div class="form-field checkbox-field">
+              <label class="checkbox-label">
+                <input type="checkbox" id="hasAC" name="hasAC" />
+                <span>Has AC</span>
+              </label>
+            </div>
+
+            <div class="form-field checkbox-field">
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  id="hasAttachedWashroom"
+                  name="hasAttachedWashroom"
+                />
+                <span>Attached Washroom</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Add Room</button>
+              <button type="reset" class="btn ghost">Clear</button>
+            </div>
+          </form>
+          <p id="addRoomMessage" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel panel-right">
+          <div class="panel-header with-metrics">
+            <div>
+              <h2>All Rooms</h2>
+              <p class="panel-subtitle">
+                Overview of total, occupied, and free beds.
+              </p>
+            </div>
+            <div class="metrics-row">
+              <div class="metric-card">
+                <span class="metric-label">Rooms</span>
+                <span id="totalRoomsStat" class="metric-value">0</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Total beds</span>
+                <span id="totalBedsStat" class="metric-value">0</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Occupied</span>
+                <span id="occupiedBedsStat" class="metric-value">0</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Free</span>
+                <span id="freeBedsStat" class="metric-value">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Room No</th>
+                  <th>Capacity</th>
+                  <th>Available</th>
+                  <th>AC</th>
+                  <th>Attached Washroom</th>
+                </tr>
+              </thead>
+              <tbody id="roomsTableBody">
+                <!-- rows populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel panel-full">
+          <div class="panel-header">
+            <div>
+              <h2>Search &amp; Allocate</h2>
+              <p class="panel-subtitle">
+                Filter by capacity and facilities, then allocate the smallest suitable room.
+              </p>
+            </div>
+          </div>
+          <form id="allocateForm" class="form-grid">
+            <div class="form-field">
+              <label for="students">Number of Students</label>
+              <input
+                type="number"
+                id="students"
+                name="students"
+                min="1"
+                required
+                placeholder="e.g., 2"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="needsAC">AC Required?</label>
+              <select id="needsAC" name="needsAC">
+                <option value="any">Doesn't matter</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="needsWashroom">Attached Washroom?</label>
+              <select id="needsWashroom" name="needsWashroom">
+                <option value="any">Doesn't matter</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">
+                Allocate Best Room
+              </button>
+              <button type="button" id="searchOnlyBtn" class="btn ghost">
+                Search Matching Rooms
+              </button>
+            </div>
+          </form>
+
+          <div class="output-panel">
+            <h3>Output</h3>
+            <div id="outputContent" class="output-content">
+              <p>No allocation made yet.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <small>Made by Ayush Sahu</small>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
